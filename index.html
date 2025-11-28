@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Multi-Step Student Form</title>
+  <style>
+    .step { display: none; }
+    .active { display: block; }
+    button { margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<div id="step1" class="step active">
+  <h2>Step 1: Enter Details</h2>
+  <label>Name:</label><br>
+  <input type="text" id="name"><br><br>
+  <label>Email:</label><br>
+  <input type="email" id="email"><br><br>
+  <button onclick="nextStep()">Next</button>
+</div>
+
+<div id="step2" class="step">
+  <h2>Step 2: Summary</h2>
+  <p><strong>Name:</strong> <span id="sumName"></span></p>
+  <p><strong>Email:</strong> <span id="sumEmail"></span></p>
+  <button onclick="prevStep()">Back</button>
+</div>
+
+<script>
+function nextStep() {
+  document.getElementById("sumName").innerText = document.getElementById("name").value;
+  document.getElementById("sumEmail").innerText = document.getElementById("email").value;
+  document.getElementById("step1").classList.remove("active");
+  document.getElementById("step2").classList.add("active");
+}
+
+function prevStep() {
+  document.getElementById("step2").classList.remove("active");
+  document.getElementById("step1").classList.add("active");
+}
+</script>
+
+</body>
+</html>
